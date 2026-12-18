@@ -1,0 +1,86 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/85 backdrop-blur-md border border-white/70 shadow-glass rounded-2xl;
+  }
+
+  .glass-dark {
+    @apply bg-gov-navy/90 backdrop-blur-md border border-white/15 shadow-gov rounded-2xl text-white;
+  }
+
+  .gov-gradient {
+    background: linear-gradient(135deg, #0B2447 0%, #19376D 55%, #15803D 100%);
+  }
+
+  .gov-tricolor-bar {
+    background: linear-gradient(90deg, #EA580C 0%, #FFFFFF 50%, #15803D 100%);
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-gov-blue focus:outline-none focus:ring-2 focus:ring-gov-blue/20 transition;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gov-navy px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-gov-blue focus:outline-none focus:ring-2 focus:ring-gov-blue/30 disabled:opacity-50 disabled:cursor-not-allowed transition;
+  }
+
+  .btn-green {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gov-green px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-gov-emerald focus:outline-none focus:ring-2 focus:ring-gov-green/30 disabled:opacity-50 disabled:cursor-not-allowed transition;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-200 transition;
+  }
+}
+
+/* Ensure Leaflet map tiles & controls stay under modals */
+.leaflet-container {
+  z-index: 1;
+  border-radius: 0.75rem;
+}
+
+@keyframes text-shimmer-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.heading-gradient-animate {
+  background: linear-gradient(90deg, #6EE7B7, #FFFFFF, #FDE68A, #34D399, #6EE7B7);
+  background-size: 250% 250%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer-flow 5s ease infinite;
+}
+
+.section-heading-gradient {
+  background: linear-gradient(90deg, #0B2447, #19376D, #15803D, #0B2447);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer-flow 7s ease infinite;
+}
